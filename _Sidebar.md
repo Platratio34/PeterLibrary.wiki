@@ -1,9 +1,7 @@
 [Home](https://github.com/Platratio34/PeterLibrary/wiki)
-<ul>
-  <li>[peterGames](https://github.com/Platratio34/PeterLibrary/wiki/peterGames)
-    <ul>
-      <li>[GameController](https://github.com/Platratio34/PeterLibrary/wiki/GameController)/li>
-      <li>[GameObject](https://github.com/Platratio34/PeterLibrary/wiki/GameObject)</li>
-    </ul>
-</li>
-</ul>
+- [peterGames](https://github.com/Platratio34/PeterLibrary/wiki/peterGames)
+  - [GameController](https://github.com/Platratio34/PeterLibrary/wiki/GameController)
+  - [GameObject](https://github.com/Platratio34/PeterLibrary/wiki/GameObject)
+  - [WorldController](https://github.com/Platratio34/PeterLibrary/wiki/WorldController)
+  - [InputManeger](https://github.com/Platratio34/PeterLibrary/wiki/InputManeger)
+  - [CollisionMask](https://github.com/Platratio34/PeterLibrary/wiki/CollisionMask)
