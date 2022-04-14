@@ -3,6 +3,10 @@ Implements `JsonSerializable`
 
 Basic object in the game.
 
+Constructor:
+
+`GameObject(GameController game, Config cfg)`
+
 Protected Variables: 
 | Type | Name | Description |
 |------|------|-------------|
@@ -14,10 +18,6 @@ Protected Variables:
 | `boolean` | `destroyed` | If the object has been destroyed |
 | `Config` | `cfg` | MAY BE DEPRICATED SOON. The games configuration |
 | `String` | `tag` | Object tag, used for classifying objects, and for collision layers |
-
-Constructor:
-
-`GameObject(GameController game, Config cfg)`
 
 Base Methods: (Do not override these)
 | Visibility | Return | Method | Description |
