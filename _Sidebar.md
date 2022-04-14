@@ -1,5 +1,8 @@
 [Home](https://github.com/Platratio34/PeterLibrary/wiki)
 - [peterGames](https://github.com/Platratio34/PeterLibrary/wiki/peterGames)
+  - [.util](https://github.com/Platratio34/PeterLibrary/wiki/peterGame.util)
+    - [Config](https://github.com/Platratio34/PeterLibrary/wiki/Config)
+    - [Key](https://github.com/Platratio34/PeterLibrary/wiki/Key)
   - [GameController](https://github.com/Platratio34/PeterLibrary/wiki/GameController)
   - [GameObject](https://github.com/Platratio34/PeterLibrary/wiki/GameObject)
   - [WorldController](https://github.com/Platratio34/PeterLibrary/wiki/WorldController)
