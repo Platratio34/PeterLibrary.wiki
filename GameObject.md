@@ -1,10 +1,74 @@
 **Abstract**
+Implements `JsonSerializable`
 
 Basic object in the game.
 
-Varibles: 
-| Type        | Name        | Description |
-| ----------- | ----------- | ----------- |
-| Graphic     | texture     |             |
-| Point       | point       |             |
-|             |             |             |
+Protected Variables: 
+| Type | Name | Description |
+|------|------|-------------|
+| `Graphic` | `texture` | The graphical component of the object |
+| `Point` | `point` | The current location of the object (Set with `move()`) |
+| `CollisionMask` | `Mask` | The objects collision mask |
+| `String` | `name` | Name of the object |
+| `GameController` | `parentGame` | Game Controller the object is part of |
+| `boolean` | `destroyed` | If the object has been destroyed |
+| `Config` | `cfg` | MAY BE DEPRICATED SOON. The games configuration |
+| `String` | `tag` | Object tag, used for classifying objects, and for collision layers |
+
+Constructor:
+
+`GameObject(GameController game, Config cfg)`
+
+Base Methods: (Do not override these)
+| Visibility | Return | Method | Description |
+|------------|--------|--------|-------------|
+|`public`|`void`|`Init()`| Initializes the object, called by GameController during the init phase |
+|`public`|`void`|`setTexture(Graphic x)`| Sets the texture of the object to `x` |
+|`public`|`int`|`getX()`| Returns the x position of the object |
+|`public`|`int`|`getY()`| Returns the y position of the object |
+|`public`|`Point`|`getPoint()`| Returns the position of the object as a `java.awt.Point` |
+|`public`|`void`|`setDepth(int Depth)`| Sets the draw depth of the object |
+|`public`|`void`|`move(Point p)`| Moves the object `p` from where it was |
+|`public`|`void`|`move(int x, int y)`| Moves the object by `x` and `y` in their respective axis |
+|`public`|`boolean`|`moveC(Point p, String ignoreTag)` | Moves the object towards `p`, stopping for any collision with objects with out `ignoreTag` |
+|`public`|`boolean`|`moveC(Point p)`| Calles `moveC(p, "")` |
+|`public`|`boolean`|`moveC(int x, int y)`| Calles `moveC(new Point(x, y), "")` |
+|`public`|`boolean`|`moveC(int x, int y, String ignoreTag)`| Calles `moveC(new Point(x, y), ignoreTag)` |
+|`public`|`void`|`moveA(int x, int y)`| Moves the object to (`x`, `y`) |
+|`public`|`String`|`getName()`| Gets the name of the object |
+|`public`|`String`|`getTag()`| Gets the object's tag |
+|`public`|`boolean`|`isDestoryed()`| Returns if the object is marked as destroyed |
+|`protected`| `boolean`|`checkcollide(GameObject other)`| Checks if the object is colliding with `other` |
+|`protected`|`boolean`|`checkcollide(GameObject other, Point p)`| Checks if the object would be colliding with `other` if it was at `p` |
+|`public`|`void`|`destroy()`| Marks the object as destroyed |
+|`public`|`void`|`setDestroyed(boolean x)`| Sets the object's destroyed state to `x` |
+|`public`|`String`|`save()`| Returns a string representation of the object for saving it to a file (For PGS world saving) |
+|`protected`|`void`|`setDefParam(String[] file)`| Sets the GameObject variables from a PGS save file |
+|`protected`|`void`|`setDefParam(JsonObj obj)`| Sets the GameObject variables from JSON |
+|`public`|`JsonObj`|`serilize()`| Inherited from `JsonSerializable`. Returns a JSON representation of the object |
+|`public`|`void`|`deserilize(JsonObj obj)`| Inherited from `JsonSerializable`. Sets the GameObject variables on the object |
+
+Abstract Methods:
+| Visibility | Return | Method | Description |
+|------------|--------|--------|-------------|
+|`protected`|`void`|`setCollisionMask()`| Sets up the collision mask. Called during the init phase |
+|`protected`|`void`|`setDraw()`| Sets up the texture. Called during the init phase |
+|`public`|`void`|`preInit()`| Called during the preInit phase |
+|`public`|`void`|`postInit()`| Called during the postInit phase |
+|`public`|`void`|`onTick(InputManeger input)`| Called every tick by GameController while the object is not destoryed. This is when movement should happen, along with user input |
+|`public`|`String`|`getType()`| Should return a uniqe type for each class. This type is used during world save/load to initialize object |
+|`public`|`GameObject`|`newObj(String[] file)`| For PGS. Returns a new object of the class with all parametrs set from a world save save. Should call `setDefParm(String[])` to set the GameObject variables |
+|`public`|`GameObject`|`newObj(JsonObj obj)`| For JSON. Returns a new object of the class with all parametrs set from a world save save. Should call `setDefParm(JsonObj)` to set the GameObject variables |
+
+Methods that can be overridden:
+| Visibility | Return | Method | Description |
+|------------|--------|--------|-------------|
+|`public`|`void`|`onGTick()`| Called by GameController just before rendering. To receive this event you must subscribe with `GameController.addGTick(GameObject)` |
+|`protected`|`void`|`collided(GameObject object)`| Called every tick that this object is colliding with another object. Also called from `moveC()` |
+|`protected`|`void`|`collideEnter(GameObject object)`| Called on the first tick that this object is colliding with another object |
+|`protected`|`void`|`collideExit(GameObject object)`| Called after the last tick that this object is colliding with another object |
+|`public`|`void`|`onMouseClicked(int x, int y)`| Called when the user clicks on the game window. To receive this event you must subscribe with `GameController.addMouseUser(GameObject)` |
+|`public`|`void`|`deadTick(InputManeger input)`| Similar to `onTick()`, called when the object is marked as destroyed. To receive this event you must subscribe with `GameController.addDeadTick(GameObject)` |
+|`protected`|`void`|`onDestory()`| Called when the object is destroyed |
+|`protected`|`String`|`onSave()`| For PGS. Called during the save prosses. The returned string should have any class specific variables that need to be saved |
+|`protected`|`void`|`onSave(JsonObj obj)`| For JSON. Called during the save prosses. All class specific variables the need to be saved can be added to the JSON object |
