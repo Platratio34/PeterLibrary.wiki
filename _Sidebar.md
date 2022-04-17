@@ -12,3 +12,6 @@
   - [InputManeger](https://github.com/Platratio34/PeterLibrary/wiki/InputManeger)
   - [CollisionMask](https://github.com/Platratio34/PeterLibrary/wiki/CollisionMask)
 - [dataManegment](https://github.com/Platratio34/PeterLibrary/wiki/dataManegment)
+  - [JsonObj](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj)
+  - [JsonSerializable](https://github.com/Platratio34/PeterLibrary/wiki/JsonSerializable)
+  - [StringParser](https://github.com/Platratio34/PeterLibrary/wiki/StringParser)
