@@ -11,3 +11,4 @@
   - [WorldController](https://github.com/Platratio34/PeterLibrary/wiki/WorldController)
   - [InputManeger](https://github.com/Platratio34/PeterLibrary/wiki/InputManeger)
   - [CollisionMask](https://github.com/Platratio34/PeterLibrary/wiki/CollisionMask)
+- [dataManegment](https://github.com/Platratio34/PeterLibrary/wiki/dataManegment)
