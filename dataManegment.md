@@ -5,5 +5,5 @@ Classes:
 - [`StringParser`](https://github.com/Platratio34/PeterLibrary/wiki/StringParser) : Parses strings for JSON
 - [`YAMLSection`](https://github.com/Platratio34/PeterLibrary/wiki/YAMLSection) : Not yet implemented
 
-Interfaces
+Interfaces:
 - [`JsonSerializable`](https://github.com/Platratio34/PeterLibrary/wiki/JsonSerializable) : Adds serialize, and deserialize functions. JsonObj will serialize anything that implements this.
