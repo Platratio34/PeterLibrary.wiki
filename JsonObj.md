@@ -53,8 +53,9 @@ Static Methods:
 |`JsonObj`|`parseD(String[])`| Parses a string line array, and returns a new JSON object |
 
 ## Examples
+[Top](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj)
 
-Creating a JsonObj and adding some key value pairs, then prints out the compact JSON
+Creating a JsonObj and adding some key value pairs, then prints out the JSON
 ```
 JsonObj obj = new JsonObj();
 obj.setKey("key1", 31);
@@ -64,7 +65,14 @@ System.out.println(obj.toStringC());
 ```
 Outputs:
 ```
-{"key1":31,"key2":"This Is a key","key3": [1,2]}
+{
+    "key1": 31,
+    "key2": "This Is a key",
+    "key3": [
+        1,
+        2
+    ]
+}
 ```
 Inverse example:
 ```
