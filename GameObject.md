@@ -8,7 +8,9 @@ Basic object in the game.
 
 Constructor:
 
-`GameObject(GameController game, Config cfg)`
+DEPRICATED `GameObject(GameController game, Config cfg)`
+
+`GameObject(GameController game)`
 
 Protected Variables: 
 | Type | Name | Description |
@@ -19,7 +21,7 @@ Protected Variables:
 | `String` | `name` | Name of the object |
 | `GameController` | `parentGame` | Game Controller the object is part of |
 | `boolean` | `destroyed` | If the object has been destroyed |
-| `Config` | `cfg` | DEPRICATED: use `parentGame.getConfig()` insted. The games configuration |
+| `Config` | `cfg` | DEPRICATED: use `parentGame.getConfig()` insted. The game's configuration |
 | `String` | `tag` | Object tag, used for classifying objects, and for collision layers |
 
 Base Methods: (Do not override these)
@@ -89,10 +91,10 @@ public class ExampleObject extends GameObject {
     // Example of class variable
     protected int moveSpeed = 5;
     
-    // Constructor, must take in a GameController and a Config. Also takes in a variables for your class
-    public ExampleObject(GameController game, Config cfg, int moveSpeed) {
-        // calling super(game, cfg) runs the GameObject constructor and sets up all variables from GameObject
-        super(game, cfg);
+    // Constructor, must take in a GameController. Also takes in a variables for your class
+    public ExampleObject(GameController game, int moveSpeed) {
+        // calling super(game) runs the GameObject constructor and sets up all variables from GameObject
+        super(game);
         // Set class specific variables
         this.moveSpeed = moveSpeed;
     }
@@ -163,7 +165,7 @@ public class ExampleObject extends GameObject {
             ms = obj.getKey("moveSpeed").integer();
         }
         // Creates the new object, and passes the move speed
-        ExampleObject nO = new ExampleObject(parentGame, cfg, ms);
+        ExampleObject nO = new ExampleObject(parentGame, ms);
         // Sets all of the GameObject parameters
         nO.setDefParam(obj);
         return nO;
