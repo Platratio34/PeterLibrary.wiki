@@ -13,6 +13,11 @@ Public Variables:
 |`Point`|`worldSize`| The size of the game world (used by `clampToWorld(Point)`) |
 |`Point`|`worldOffset`| The offset from (0,0) of the size of the world (used by `clampToWorld(Point)`) |
 
+Getters:
+|Type|Name|
+|----|----|
+|`Config`|`getConfig()`|
+
 Public Methods:
 |Return|Name| Description |
 |------|----|-------------|
