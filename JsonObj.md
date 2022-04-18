@@ -56,7 +56,7 @@ Static Methods:
 [API](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj#api)
 
 Creating a JsonObj and adding some key value pairs, then prints out the JSON
-```
+```java
 JsonObj obj = new JsonObj();
 obj.setKey("key1", 31);
 obj.setKey("key2", "This Is a key");
@@ -75,7 +75,7 @@ Outputs:
 }
 ```
 Inverse example:
-```
+```java
 JsonObj obj = JsonObj.parseD("{\"key1\":31,\"key2\":\"This Is a key\",\"key3\":[1,2]}");
 System.out.println(obj.getKey("key1").integer() + 1);
 System.out.println(obj.getKey("key2").string());
