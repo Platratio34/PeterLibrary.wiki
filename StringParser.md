@@ -1,0 +1,1 @@
+Used by JsonObj to parse strings
