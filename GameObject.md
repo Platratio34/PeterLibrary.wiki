@@ -45,8 +45,8 @@ Base Methods: (Do not override these)
 |`public`|`String`|`save()`| Returns a string representation of the object for saving it to a file (For PGS world saving) |
 |`protected`|`void`|`setDefParam(String[] file)`| Sets the GameObject variables from a PGS save file |
 |`protected`|`void`|`setDefParam(JsonObj obj)`| Sets the GameObject variables from JSON |
-|`public`|`JsonObj`|`serilize()`| Inherited from `JsonSerializable`. Returns a JSON representation of the object |
-|`public`|`void`|`deserilize(JsonObj obj)`| Inherited from `JsonSerializable`. Sets the GameObject variables on the object |
+|`public`|`JsonObj`|`serialize()`| Inherited from `JsonSerializable`. Returns a JSON representation of the object |
+|`public`|`void`|`deserialize(JsonObj obj)`| Inherited from `JsonSerializable`. Sets the GameObject variables on the object |
 
 Abstract Methods:
 | Visibility | Return | Method | Description |
