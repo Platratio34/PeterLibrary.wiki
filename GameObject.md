@@ -19,7 +19,7 @@ Protected Variables:
 | `String` | `name` | Name of the object |
 | `GameController` | `parentGame` | Game Controller the object is part of |
 | `boolean` | `destroyed` | If the object has been destroyed |
-| `Config` | `cfg` | MAY BE DEPRICATED SOON. The games configuration |
+| `Config` | `cfg` | DEPRICATED: use `parentGame.getConfig()` insted. The games configuration |
 | `String` | `tag` | Object tag, used for classifying objects, and for collision layers |
 
 Base Methods: (Do not override these)
