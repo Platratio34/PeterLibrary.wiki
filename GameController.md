@@ -9,7 +9,7 @@ Constructors:
 Public Variables:
 |Type|Name| Description |
 |----|----|-------------|
-|[`ErrorLogger`](https://github.com/Platratio34/PeterLibrary/wiki/ErrorLogger)|`eLogger`| Error logger for the game |
+|[`ErrorLogger`](ErrorLogger)|`eLogger`| Error logger for the game |
 |`Point`|`worldSize`| The size of the game world (used by `clampToWorld(Point)`) |
 |`Point`|`worldOffset`| The offset from (0,0) of the size of the world (used by `clampToWorld(Point)`) |
 
@@ -34,7 +34,7 @@ Public Methods:
 |`void`|`saveWorld(String)`| Save the world to a file. Extension does not need to be included |
 |`void`|`loadWorld(String)`| Loads a world from file. Extension does not need to be included |
 |`void`|`loadWorld(String[])`| Loads a PGS world from string array |
-|`void`|`addDefObj(GameObject)`| Adds a default object to the world controller. Calles [`WorldController.addDefObj(GameObject)`](https://github.com/Platratio34/PeterLibrary/wiki/WorldController) |
-|[`GameObject[]`](https://github.com/Platratio34/PeterLibrary/wiki/GameObject)|`getObjectsByTag(String)`| Returns an array of all objects with the tag |
+|`void`|`addDefObj(GameObject)`| Adds a default object to the world controller. Calles [`WorldController.addDefObj(GameObject)`](WorldController) |
+|[`GameObject[]`](GameObject)|`getObjectsByTag(String)`| Returns an array of all objects with the tag |
 |`void`|`repaint()`| Forces the frame to repaint. USE ONLY IF NESSISARY |
 |`void`|`setSaveType(WorldController.SaveType)`| Sets the save type of the world controller |
