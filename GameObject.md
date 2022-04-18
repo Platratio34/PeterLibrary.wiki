@@ -3,6 +3,9 @@ Implements `JsonSerializable`
 
 Basic object in the game.
 
+[Example](#example)
+## API
+
 Constructor:
 
 `GameObject(GameController game, Config cfg)`
@@ -72,3 +75,106 @@ Methods that can be overridden:
 |`protected`|`void`|`onDestory()`| Called when the object is destroyed |
 |`protected`|`String`|`onSave()`| For PGS. Called during the save prosses. The returned string should have any class specific variables that need to be saved |
 |`protected`|`void`|`onSave(JsonObj obj)`| For JSON. Called during the save prosses. All class specific variables the need to be saved can be added to the JSON object |
+
+## Example
+[Top](#)
+
+```java
+// You should only import the parts of these packages that you need, they are only fully imported to reduce the number of lines needed here
+import peterGames.*;
+import peterGraphics.*;
+
+public class ExampleObject extends GameObject {
+    
+    // Example of class variable
+    protected int moveSpeed = 5;
+    
+    // Constructor, must take in a GameController and a Config. Also takes in a variables for your class
+    public ExampleObject(GameController game, Config cfg, int moveSpeed) {
+        // calling super(game, cfg) runs the GameObject constructor and sets up all variables from GameObject
+        super(game, cfg);
+        // Set class specific variables
+        this.moveSpeed = moveSpeed;
+    }
+    
+    // Sets the collision mask
+    @Override
+    protected void setCollisionMask(CollisionMask mask) {
+        // Adds a 10 pixel square centered on the origin to the mask
+        mask.addShape(Shape.Rect(-5, -5, 10, 10);
+    }
+    
+    // Sets the texture
+    @Override
+    protected void setDraw(Graphic texture) {
+        // Adds a 10 pixel red square centered on the origin to the texture
+        texture.rect(-5, -5, 10, 10, 255, 0, 0);
+    }
+    
+    // This example has nothing that needs to be run during the pre or post-init phases
+    @Override
+    public void preInit() {}
+    @Override
+    public void postInit() {}
+    
+    // Called every tick
+    @Override
+    public void onTick(InputManeger input) {
+        Vecotr3D dir = new Vecotr2D();
+        
+        // Checks if the input for up or down were pressed and sets the x component of the dir variable correctly
+        if(input.wasKeyPressed("down")) {
+            dir.x = 1;
+        } else if(input.wasKeyPressed("up")) {
+            dir.x = -1;
+        }
+        
+        // Checks if the input for left or right were pressed and sets the y component of the dir variable correctly
+        if(input.wasKeyPressed("right")) {
+            dir.y = 1;
+        } else if(input.wasKeyPressed("left")) {
+            dir.y = -1;
+        }
+        
+        // Normalizes the vector (sets the magnitude to 1) so you can not go faster diagonally
+        dir.normalize();
+        // Scales the vector to the move speed
+        dir.scale(moveSpeed);
+        // Moves the object with collisions
+        moveC(dir.x, dir.y);
+    }
+    
+    @Override
+    public String getType() {
+        // This does not need to match the name of the class, but must be unique to this class
+        return "exampleObject";
+    }
+    
+    // Outdated function
+    @Override
+    public GameObject newObj(String[] file) {}
+    
+    // Creates a new ExampleObject from JSON, called during world load
+    @Override
+    public GameObject newObj(JsonObj obj) {
+        // Temporarily holds the move speed of the new object
+        int ms = 0;
+        if(obj.hasKey("moveSpeed")) {
+            ms = obj.getKey("moveSpeed").integer();
+        }
+        // Creates the new object, and passes the move speed
+        ExampleObject nO = new ExampleObject(parentGame, cfg, ms);
+        // Sets all of the GameObject parameters
+        nO.setDefParam(obj);
+        return nO;
+    }
+    
+    // Called when the object is being saved
+    @Override
+    public void onSave(JsonObj obj) {
+        // Adds moveSpeed to the JsonObj so that it is saved
+        obj.setKey("moveSpeed", moveSpeed);
+    }
+}
+```
+[Top](#)
