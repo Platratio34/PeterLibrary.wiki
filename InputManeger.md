@@ -21,7 +21,12 @@ Public Methods:
 |`void`|`keyTyped(int)`| Simulates a key type by external id |
 |`boolean`|`wasKeyPressed(int)`| Checks if a key was pressed by external id |
 |`boolean`|`wasKeyPressedI(int)`| Checks if a key was pressed by internal id |
+|`boolean`|`wasKeyPressed(String)`| Checks if a key was pressed by name |
 |`boolean`|`wasKeyReleased(int)`| Checks if a key was released by external id |
 |`boolean`|`wasKeyReleasedI(int)`| Checks if a key was released by internal id |
+|`boolean`|`wasKeyReleased(String)`| Checks if a key was released by name |
 |`boolean`|`wasKeyTyped(int)`| Checks if a key was typed by external id |
 |`boolean`|`wasKeyTypedI(int)`| Checks if a key was typed by internal id |
+|`boolean`|`wasKeyTyped(String)`| Checks if a key was typed by name |
+
+[Top](#)
