@@ -8,7 +8,7 @@ Basic object in the game.
 
 Constructor:
 
-DEPRICATED `GameObject(GameController game, Config cfg)`
+`GameObject(GameController game, Config cfg)` DEPRICATED
 
 `GameObject(GameController game)`
 
