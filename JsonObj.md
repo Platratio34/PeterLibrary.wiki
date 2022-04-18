@@ -1,6 +1,6 @@
 Java representation of a JSON object
 
-[Examples](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj#Examples)
+[Examples](#Examples)
 
 ## API
 Constructor:
@@ -53,7 +53,7 @@ Static Methods:
 |`JsonObj`|`parseD(String[])`| Parses a string line array, and returns a new JSON object |
 
 ## Examples
-[API](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj#api)
+[API](JsonObj#api)
 
 Creating a JsonObj and adding some key value pairs, then prints out the JSON
 ```java
