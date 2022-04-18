@@ -53,7 +53,7 @@ Static Methods:
 |`JsonObj`|`parseD(String[])`| Parses a string line array, and returns a new JSON object |
 
 ## Examples
-[Top](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj)
+[Top](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj#api)
 
 Creating a JsonObj and adding some key value pairs, then prints out the JSON
 ```
