@@ -21,7 +21,7 @@ Public Methods:
 |`void`|`addDefObj(GameObject)`| Adds a game object to be used when loading the world. All custom game objects should be added so that they can be properly created on world load |
 
 Public Enum: `SaveType`
-|Name| Description |
+|Value| Description |
 |----|-------------|
 |`PGS`| Peter Game Save. Saved in a propriety method, with the extension .txt |
 |`JSON`| JSON - JavaScript Object Notation. Saves using JSON, with the extension .json |
