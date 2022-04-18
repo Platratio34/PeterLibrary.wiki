@@ -1,5 +1,8 @@
 Java representation of a JSON object
 
+[Examples](https://github.com/Platratio34/PeterLibrary/wiki/JsonObj#Examples)
+
+## API
 Constructor:
 `JsonObj()`
 - Blank constructor
@@ -48,3 +51,31 @@ Static Methods:
 |`JsonObj`|`parseP(String)`| Parses a file by path, and returns a new JSON object |
 |`JsonObj`|`parseD(String)`| Parses a string, and returns a new JSON object |
 |`JsonObj`|`parseD(String[])`| Parses a string line array, and returns a new JSON object |
+
+## Examples
+
+Creating a JsonObj and adding some key value pairs, then prints out the compact JSON
+```
+JsonObj obj = new JsonObj();
+obj.setKey("key1", 31);
+obj.setKey("key2", "This Is a key");
+obj.setKey("key3", new Object[] {1, 2});
+System.out.println(obj.toStringC());
+```
+Outputs:
+```
+{"key1":31,"key2":"This Is a key","key3": [1,2]}
+```
+Inverse example:
+```
+JsonObj obj = JsonObj.parseD("{\"key1\":31,\"key2\":\"This Is a key\",\"key3\":[1,2]}");
+System.out.println(obj.getKey("key1").integer() + 1);
+System.out.println(obj.getKey("key2").string());
+System.out.println(obj.getKey("key3").arr(1).integer() + 1);
+```
+Outputs:
+```
+32
+This Is a key
+3
+```
