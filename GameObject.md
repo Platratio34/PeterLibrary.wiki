@@ -1,4 +1,5 @@
 **Abstract**
+
 Implements `JsonSerializable`
 
 Basic object in the game.
