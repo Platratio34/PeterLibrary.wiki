@@ -20,3 +20,4 @@
   - [Vector2D](Vector2D)
   - [Vector3](Vector3)
   - [Vector3D](Vector3D)
+  - [LineSegment](LineSegment)
