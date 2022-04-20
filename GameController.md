@@ -70,11 +70,16 @@ Public Methods:
 This example creates a basic game with a player
 
 ```java
+// Create a new GameController
 GameController game = new GameController();
 
+// Create a new object
 GamePlayer player = new GamePlayer(game, 5);
+// Add the object to the game so that it will show up
 game.addObject(player);
+// Moves the object to around the middle of the window
 player.moveA(100,100);
 
+// Start the game
 game.run();
 ```
