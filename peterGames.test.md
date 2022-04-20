@@ -1,0 +1,1 @@
+This package contains an example and testing game.
