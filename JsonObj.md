@@ -37,7 +37,7 @@ Public Methiods:
 |`JsonObj`|`getKey(String)`| Returns the value of a key |
 |`JsonObj`|`arr(int)`| Returns the value at index in the array |
 |`JsonObj[]`|`getArr()`| Returns the object array |
-|`String`|`string()`| Returns the value as a string |
+|`String`|`string()`| Returns the value as a string. Also converts all escaped characters back to what they are supposed to be |
 |`int`|`integer()`| Returns the value as an integer |
 |`float`|`floating()`| Returns the value as a float |
 |`long`|`longInt()`| Returns the value as a long |
@@ -57,11 +57,16 @@ Static Methods:
 
 Creating a JsonObj and adding some key value pairs, then prints out the JSON
 ```java
+// Create a new JsonObj
 JsonObj obj = new JsonObj();
+// Add a numerical value with key "key1"
 obj.setKey("key1", 31);
+// Add a string value with key "key2"
 obj.setKey("key2", "This Is a key");
+// Add an array with key "key3", and content [1,2]
 obj.setKey("key3", new Object[] {1, 2});
-System.out.println(obj.toStringC());
+// Print to standard out the JSON. toStringC() can be used to get compact JSON (no extra whitespaces)
+System.out.println(obj.toString());
 ```
 Outputs:
 ```
@@ -76,9 +81,13 @@ Outputs:
 ```
 Inverse example:
 ```java
+// Create a new JsonObj by parsing a JSON string
 JsonObj obj = JsonObj.parseD("{\"key1\":31,\"key2\":\"This Is a key\",\"key3\":[1,2]}");
+// Prints out the value of key "key1", witch should be numerical
 System.out.println(obj.getKey("key1").integer() + 1);
+// Prints out the value of key "key2", witch should be string
 System.out.println(obj.getKey("key2").string());
+// Prints out element 2 of the array keyed "key3", witch should be numerical
 System.out.println(obj.getKey("key3").arr(1).integer() + 1);
 ```
 Outputs:
@@ -87,3 +96,5 @@ Outputs:
 This Is a key
 3
 ```
+
+[Top](#)
