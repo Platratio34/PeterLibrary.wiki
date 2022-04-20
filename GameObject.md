@@ -83,7 +83,8 @@ Methods that can be overridden:
 [Top](#)
 
 ```java
-// You should only import the parts of these packages that you need, they are only fully imported to reduce the number of lines needed here
+// You should only import the parts of these packages that you need
+// They are only fully imported to reduce the number of lines needed here
 import peterGames.*;
 import peterGraphics.*;
 
@@ -125,14 +126,14 @@ public class ExampleObject extends GameObject {
     public void onTick(InputManeger input) {
         Vecotr3D dir = new Vecotr2D();
         
-        // Checks if the input for up or down were pressed and sets the x component of the dir variable correctly
+        // Checks if the input for up or down were pressed and sets the x component of the dir variable
         if(input.wasKeyPressed("down")) {
             dir.x = 1;
         } else if(input.wasKeyPressed("up")) {
             dir.x = -1;
         }
         
-        // Checks if the input for left or right were pressed and sets the y component of the dir variable correctly
+        // Checks if the input for left or right were pressed and sets the y component of the dir variable
         if(input.wasKeyPressed("right")) {
             dir.y = 1;
         } else if(input.wasKeyPressed("left")) {
