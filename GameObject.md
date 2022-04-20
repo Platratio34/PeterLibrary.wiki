@@ -93,9 +93,9 @@ public class ExampleObject extends GameObject {
     // Example of class variable
     protected int moveSpeed = 5;
     
-    // Constructor, must take in a GameController. Also takes in a variables for your class
+    // Constructor, must take in a GameController. Also takes in the variables for your class
     public ExampleObject(GameController game, int moveSpeed) {
-        // calling super(game) runs the GameObject constructor and sets up all variables from GameObject
+        // Calling super(game) runs the GameObject constructor and sets up all variables from GameObject
         super(game);
         // Set class specific variables
         this.moveSpeed = moveSpeed;
@@ -104,14 +104,14 @@ public class ExampleObject extends GameObject {
     // Sets the collision mask
     @Override
     protected void setCollisionMask(CollisionMask mask) {
-        // Adds a 10 pixel square centered on the origin to the mask
+        // Adds a 10 unit square centered on the origin to the mask
         mask.addShape(Shape.Rect(-5, -5, 10, 10);
     }
     
     // Sets the texture
     @Override
     protected void setDraw(Graphic texture) {
-        // Adds a 10 pixel red square centered on the origin to the texture
+        // Adds a 10 unit red square centered on the origin to the texture
         texture.rect(-5, -5, 10, 10, 255, 0, 0);
     }
     
@@ -126,6 +126,7 @@ public class ExampleObject extends GameObject {
     public void onTick(InputManeger input) {
         Vecotr3D dir = new Vecotr2D();
         
+        // The inputs used here are the names from the configuration not the actual key names
         // Checks if the input for up or down were pressed and sets the x component of the dir variable
         if(input.wasKeyPressed("down")) {
             dir.x = 1;
@@ -161,7 +162,7 @@ public class ExampleObject extends GameObject {
     // Creates a new ExampleObject from JSON, called during world load
     @Override
     public GameObject newObj(JsonObj obj) {
-        // Temporarily holds the move speed of the new object
+        // Temporarily holds in a new variable the move speed of the new object
         int ms = 0;
         if(obj.hasKey("moveSpeed")) {
             ms = obj.getKey("moveSpeed").integer();
@@ -170,6 +171,7 @@ public class ExampleObject extends GameObject {
         ExampleObject nO = new ExampleObject(parentGame, ms);
         // Sets all of the GameObject parameters
         nO.setDefParam(obj);
+        // Returns the new object to the world controller so that it can be added to the game
         return nO;
     }
     
