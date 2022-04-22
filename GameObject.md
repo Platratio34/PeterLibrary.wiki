@@ -1,6 +1,6 @@
 **Abstract**
 
-Implements `JsonSerializable`
+**Implements** `JsonSerializable`
 
 Basic object in the game.
 
