@@ -18,6 +18,7 @@
 - [peterGraphics](peterGraphics)
   - [.util](peterGraphics.util)
     - [Camera](Camera)
+    - [Drawer](Drawer)
     - [Drawing](Drawing)
     - [GText](GText)
     - [Graphic](Graphic)
