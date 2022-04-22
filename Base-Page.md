@@ -1,7 +1,7 @@
 ````
-<**Implements**>
-<**Extends**>
-<**Abstract**>
+**Implements** `<class>`
+**Extends** `<class>`
+**Abstract**
 
 <Description>
 
